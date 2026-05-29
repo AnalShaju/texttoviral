@@ -18,8 +18,7 @@ export default function Hero() {
       </p>
       <div className="w-full max-w-2xl mx-auto border border-purple-500/60 rounded-3xl shadow-sm shadow-purple-500 mt-8 sm:mt-10 bg-gray-600/20">
         <Textarea
-          className="
-          ext-base sm:text-lg px-4 pt-4 caret-zinc-400 border-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 resize-none min-h-24 sm:min-h-20 rounded-3xl bg-transparent placeholder:text-zinc-500 placeholder:text-base sm:placeholder:text-lg"
+          className="text-base sm:text-lg px-4 pt-4 caret-zinc-400 border-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 resize-none min-h-24 sm:min-h-20 rounded-3xl bg-transparent placeholder:text-zinc-500 placeholder:text-base sm:placeholder:text-lg"
           placeholder="paste your boring post or thought..."
         />
         <div className="flex justify-end px-3 pb-3">
