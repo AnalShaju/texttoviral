@@ -1,3 +1,4 @@
+"use client"
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -6,8 +7,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
+import { useState } from "react";
 export default function OutputCard({ title, content, action }) {
+  const [copied, setCopied] = useState(false)
+  const handleCopy = () => {
+    navigator.clipboard.writeText(content)
+    setCopied(true)
+    setTimeout(()=> setCopied(false), 2000)
+  }
   return (
     <Card
       size="sm"
@@ -23,10 +30,12 @@ export default function OutputCard({ title, content, action }) {
       </CardContent>
       <CardFooter className="mt-auto shrink-0 justify-end border-t border-white/10 bg-grey">
         <Button
+        onClick={handleCopy}
+
           size="sm"
           className="rounded-lg bg-purple-600 px-6 text-md text-white hover:bg-purple-800"
         >
-          {action}
+          {copied ? "Copied": "Copy"}
         </Button>
       </CardFooter>
     </Card>
