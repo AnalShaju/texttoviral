@@ -8,11 +8,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useState } from "react";
+import posthog from "posthog-js";
 export default function OutputCard({ title, content, action }) {
   const [copied, setCopied] = useState(false)
   const handleCopy = () => {
     navigator.clipboard.writeText(content)
     setCopied(true)
+    posthog.capture("tweet_copied", { style: title?.toLowerCase() })
     setTimeout(()=> setCopied(false), 2000)
   }
   return (

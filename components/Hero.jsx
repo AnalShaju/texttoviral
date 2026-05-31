@@ -5,23 +5,40 @@ import ExampleChip from "./ExampleChip";
 import OutputCard from "./OutputCard";
 import { useState } from "react";
 import { Skeleton } from "./ui/skeleton";
+import posthog from "posthog-js";
 export default function Hero() {
   const [input, setInput] = useState("")
   const [output, setOutput] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
   const generateButton = async () => {
+    posthog.capture("tweet_generate_clicked", { input_length: input.length })
+    if (!input.trim()){
+      setError("Please enter some text")
+      return
+    }
+    setError(null)
     setLoading(true)
     setOutput(null)
     try {
       const response = await fetch("/api/generate", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {
+          "Content-Type": "application/json",
+          "X-POSTHOG-DISTINCT-ID": posthog.get_distinct_id(),
+          "X-POSTHOG-SESSION-ID": posthog.get_session_id() ?? "",
+        },
         body: JSON.stringify({input})
       })
+      if(!response.ok)
+        throw new Error('Something went wrong')
       const data = await response.json()
       setOutput(data)
+      posthog.capture("tweet_generated", { input_length: input.length })
     } catch (error) {
-      console.log(error)
+      setError('Something wen wrong. Please try again.')
+      posthog.capture("tweet_generation_failed", { error: error?.message })
+      posthog.captureException(error)
     } finally {
       setLoading(false)
     }
@@ -57,6 +74,7 @@ export default function Hero() {
           className="text-base sm:text-lg px-4 pt-4 caret-zinc-400 border-none outline-none focus-visible:ring-0 focus-visible:ring-offset-0 resize-none min-h-24 sm:min-h-20 rounded-3xl bg-transparent placeholder:text-zinc-500 placeholder:text-base sm:placeholder:text-lg"
           placeholder="paste your boring post or thought..."
         />
+        {error && <p className="text-red-400 text-sm mt-2">{error}</p>}
         <div className="flex justify-end px-3 pb-3">
           <Button onClick={generateButton} className="bg-purple-500 hover:bg-purple-700 text-white rounded-lg">
             Generate
@@ -67,7 +85,7 @@ export default function Hero() {
         <p className="text-md text-zinc-600">Try Examples</p>
         <div className="flex flex-wrap justify-center gap-3 sm:gap-5 pt-4 sm:pt-5 w-full">
           {examples.map((example) => (
-            <ExampleChip key={example} text={example} onClick={() => setInput(example)} />
+            <ExampleChip key={example} text={example} onClick={() => { setInput(example); posthog.capture("example_chip_clicked", { example }) }} />
           ))}
         </div>
       </div>
