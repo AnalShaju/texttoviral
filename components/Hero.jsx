@@ -67,7 +67,23 @@ export default function Hero() {
       <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
         paste a rough thought. get viral, funny, founder, and thread versions instantly.
       </p>
-      <div className="w-full max-w-2xl mx-auto border border-purple-500/60 rounded-3xl shadow-sm shadow-purple-500 mt-8 sm:mt-10 bg-gray-600/20">
+
+      <div className="mt-6 sm:mt-8 flex justify-center">
+        <a
+          href="https://tinylaunch.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block transition-opacity hover:opacity-90"
+        >
+          <img
+            src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg"
+            alt="TinyLaunch Badge"
+            className="h-auto w-[160px] sm:w-[202px] max-w-full"
+          />
+        </a>
+      </div>
+
+      <div className="w-full max-w-2xl mx-auto border border-purple-500/60 rounded-3xl shadow-sm shadow-purple-500 mt-6 sm:mt-8 bg-gray-600/20">
         <Textarea
         value={input}
         onChange={(event) => setInput(event.target.value)}
